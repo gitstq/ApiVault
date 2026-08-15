@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ApiVault · 免费公共 API 探索器</title>
+  <meta name="description" content="ApiVault — 一站式免费公共 API 发现与探索工具。搜索、筛选、收藏并快速上手 90+ 个真实公共 API。零依赖、零后端、开箱即用。">
+  <link rel="icon" type="image/svg+xml" href="assets/logo.svg">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="brand">
+      <img src="assets/logo.svg" alt="ApiVault logo">
+      <span class="grad">ApiVault</span>
+    </div>
+    <nav>
+      <button class="icon-btn" id="fav-toggle" title="查看收藏" aria-label="查看收藏">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+      </button>
+      <button class="icon-btn" id="theme-btn" title="切换主题" aria-label="切换主题">
+        <svg id="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        <svg id="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+      </button>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero">
+      <span class="eyebrow">✦ 收录 90+ 个真实公共 API · 持续更新</span>
+      <h1>发现世界级的<br><span class="grad">免费公共 API</span></h1>
+      <p class="lead">面向开发者的一站式 API 目录。搜索、筛选、收藏，复制示例请求即可上手。零后端、零依赖、开箱即用。</p>
+
+      <div class="search-wrap">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+        <input type="search" id="search" placeholder="搜索 API，例如 weather / movie / cat…" autocomplete="off">
+      </div>
+
+      <div class="quick-chips" id="quick-chips"></div>
+
+      <div class="stats">
+        <div class="stat"><div class="num grad" id="stat-total">0</div><div class="lbl">API 总数</div></div>
+        <div class="stat"><div class="num" id="stat-cats">0</div><div class="lbl">分类</div></div>
+        <div class="stat"><div class="num" id="stat-free">0</div><div class="lbl">免密钥可用</div></div>
+        <div class="stat"><div class="num" id="stat-fav">0</div><div class="lbl">我的收藏</div></div>
+      </div>
+    </section>
+
+    <!-- Toolbar -->
+    <div class="toolbar">
+      <select class="select" id="f-cat" aria-label="按分类筛选">
+        <option value="">全部分类</option>
+      </select>
+      <select class="select" id="f-auth" aria-label="按认证方式筛选">
+        <option value="">全部认证方式</option>
+        <option value="No">无需认证</option>
+        <option value="apiKey">API Key</option>
+        <option value="OAuth">OAuth</option>
+      </select>
+      <select class="select" id="f-cors" aria-label="按 CORS 筛选">
+        <option value="">全部 CORS</option>
+        <option value="yes">支持 CORS</option>
+        <option value="no">不支持</option>
+        <option value="unknown">未知</option>
+      </select>
+      <div class="sep"></div>
+      <label class="toggle"><input type="checkbox" id="f-https"><span class="track"></span>仅 HTTPS</label>
+      <div class="right">
+        <select class="select" id="f-sort" aria-label="排序方式">
+          <option value="name">按名称排序</option>
+          <option value="cat">按分类排序</option>
+        </select>
+        <span class="result-count" id="result-count">共 <b>0</b> 个</span>
+      </div>
+    </div>
+
+    <!-- Grid -->
+    <section class="grid" id="grid" aria-live="polite"></section>
+  </main>
+
+  <footer>
+    <div class="brand"><img src="assets/logo.svg" alt=""><span class="grad">ApiVault</span></div>
+    <span>MIT License · 由社区驱动，数据仅供参考，使用前请阅读各 API 的官方条款。</span>
+    <span class="right">Made with ♥ for developers · <a href="https://github.com/gitstq/ApiVault" target="_blank" rel="noopener">GitHub</a></span>
+  </footer>
+
+  <!-- Modal -->
+  <div class="modal-backdrop" id="modal-backdrop">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div class="head">
+        <div class="name">
+          <h2 id="modal-title"></h2>
+          <div class="url" id="modal-url"></div>
+        </div>
+        <button class="fav" id="modal-fav" title="收藏" aria-label="收藏"></button>
+      </div>
+      <div class="body">
+        <p id="modal-desc"></p>
+        <div class="badges" id="modal-badges"></div>
+        <div class="block">
+          <div class="lbl">示例请求</div>
+          <div class="codebox">
+            <pre id="modal-code"></pre>
+            <button class="copy" id="modal-copy">复制</button>
+          </div>
+        </div>
+        <div class="actions">
+          <a class="btn primary" id="modal-docs" href="#" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>
+            查看文档
+          </a>
+          <button class="btn ghost" id="modal-close">关闭</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

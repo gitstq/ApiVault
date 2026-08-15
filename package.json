@@ -1,0 +1,32 @@
+{
+  "name": "apivault",
+  "version": "1.0.0",
+  "description": "ApiVault — 免费公共 API 一站式发现与探索工具 / A free public API directory & explorer. Zero-dependency, zero-backend, open in browser and go.",
+  "type": "module",
+  "main": "index.html",
+  "keywords": [
+    "public-api",
+    "free-api",
+    "api-directory",
+    "api-explorer",
+    "frontend",
+    "vanilla-js",
+    "zero-dependency"
+  ],
+  "author": "gitstq",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/gitstq/ApiVault.git"
+  },
+  "homepage": "https://github.com/gitstq/ApiVault",
+  "scripts": {
+    "start": "node scripts/serve.js",
+    "build": "node scripts/build.js",
+    "validate": "node scripts/build.js --validate",
+    "test": "node scripts/build.js --validate"
+  },
+  "engines": {
+    "node": ">=16"
+  }
+}

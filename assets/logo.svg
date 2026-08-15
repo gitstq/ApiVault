@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128" fill="none" role="img" aria-label="ApiVault logo">
+  <defs>
+    <linearGradient id="g" x1="24" y1="16" x2="104" y2="112" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#6366f1"/>
+      <stop offset="1" stop-color="#22d3ee"/>
+    </linearGradient>
+  </defs>
+  <rect x="8" y="8" width="112" height="112" rx="26" fill="#0b0d16"/>
+  <path d="M64 22 102 44v40L64 106 26 84V44L64 22Z" fill="url(#g)" fill-opacity="0.16" stroke="url(#g)" stroke-width="3" stroke-linejoin="round"/>
+  <circle cx="64" cy="64" r="14" fill="url(#g)"/>
+  <path d="M64 30v18M64 80v18M36 40l16 10M76 78l16 10M36 88l16-10M76 50l16-10" stroke="url(#g)" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="34" cy="40" r="4" fill="#22d3ee"/>
+  <circle cx="94" cy="88" r="4" fill="#22d3ee"/>
+  <circle cx="34" cy="88" r="4" fill="#6366f1"/>
+  <circle cx="94" cy="40" r="4" fill="#6366f1"/>
+</svg>
