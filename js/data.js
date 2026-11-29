@@ -303,6 +303,13 @@ const APIS = [
     sample: "curl https://api.binance.com/api/v3/ticker/price?symbol=BTCUSDT"
   },
   {
+    id: "melega-space", name: "Melega Space", category: "Finance",
+    description: "Public beta read API for the Melega Space platform catalogue and status. Published attribution and non-commercial polling terms apply.",
+    auth: "No", https: true, cors: "yes",
+    baseUrl: "https://melega.space/api/public", docs: "https://www.melega.space/developers",
+    sample: "curl https://melega.space/api/public/platform/catalogue"
+  },
+  {
     id: "alpha-vantage", name: "Alpha Vantage", category: "Finance",
     description: "Stock, FX, crypto and economic data with a free API key tier.",
     auth: "apiKey", https: true, cors: "unknown",
